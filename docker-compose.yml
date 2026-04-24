@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  postgresml:
+    image: ghcr.io/postgresml/postgresml:latest-pg14
+    container_name: postgresml
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgresml_data:/var/lib/postgresql/data
+      - ./init-extensions.sql:/docker-entrypoint-initdb.d/init-extensions.sql
+    restart: unless-stopped
+
+volumes:
+  postgresml_data:
+
+
+

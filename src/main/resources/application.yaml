@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/postgresml
+    username: postgresml
+    password: ""   # leer lassen
+    driver-class-name: org.postgresql.Driver
+  ai:
+    postgresml:
+      embedding:
+        model: sentence-transformers/all-MiniLM-L6-v2
